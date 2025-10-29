@@ -1,0 +1,60 @@
+# Node dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+.node_repl_history
+
+# Build / output
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Env files
+.env
+.env.*.local
+.env.local
+
+# Cache
+.cache/
+.parcel-cache/
+.pnpm-store/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc
+lib-cov/
+jspm_packages/
+
+# Telegram bot data files (uncomment if you don't want to track these)
+# chats.json
+# pending.json
+# groupAdmins.json
+
+# Config files
+config.json
+.config.json
