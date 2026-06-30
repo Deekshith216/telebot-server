@@ -55,6 +55,22 @@ function makePendingId(chatId, messageId) {
 }
 
 // ==========================================================
+// 📌 Register group when bot is added to it
+// ==========================================================
+bot.on("my_chat_member", (msg) => {
+  const chat = msg.chat;
+  if (chat.type === "group" || chat.type === "supergroup") {
+    const id = String(chat.id);
+    const title = chat.title || `Chat ${id}`;
+    if (!chats[id]) {
+      chats[id] = { id, title, type: chat.type, lastSeen: new Date().toISOString() };
+      saveFile(DB_FILE, chats);
+      console.log(`📌 Bot added to group: ${title} (${id})`);
+    }
+  }
+});
+
+// ==========================================================
 // 🔐 /setadmin (requires Super Admin approval)
 // ==========================================================
 bot.onText(/\/setadmin/, async (msg) => {
@@ -348,7 +364,14 @@ bot.on("callback_query", async (callbackQuery) => {
 // 🌐 Express API (optional)
 // ==========================================================
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://telebot-client-158u.vercel.app'
+  ],
+  methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-api-key']
+}));
 app.use(bodyParser.json());
 
 function requireApiKey(req, res, next) {
